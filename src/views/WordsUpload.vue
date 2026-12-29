@@ -88,6 +88,7 @@
 import { ref, reactive, toRefs, computed, onMounted, onBeforeMount } from 'vue'
 import { useStore } from 'vuex'
 import { WordForm } from '@/interfaces/Words'
+import { apiBaseUrl } from '@/api/api'
 import { RefreshBtn, DeleteBtn } from '@/components/button'
 import { message } from 'ant-design-vue'
 // import { UploadOutlined } from '@ant-design/icons-vue'
@@ -100,7 +101,7 @@ import '@uppy/dashboard/dist/style.css'
 
 const store = useStore()
 const { $theme } = toRefs(store.state.Theme)
-const TUS_ENDPOINT = ref(import.meta.env.VITE_API_BASE_URL + '/words/upload/uppy')
+const TUS_ENDPOINT = ref(apiBaseUrl + '/words/upload/uppy')
 
 const files = computed(() => store.getters['WordsStore/files'])
 const uppy = computed(() =>
