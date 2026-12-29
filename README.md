@@ -24,6 +24,26 @@
 ``` 
 
 ----
+### Docker Compose 設定 API 網址
+
+先在專案根目錄安裝依賴並執行 `npm run build`。Compose 會掛載專案目錄，Nginx 直接提供 `dist` 內的檔案。
+
+```sh
+API_URL=http://localhost:4000 docker compose up -d --build
+```
+
+開啟 `http://localhost:8088/vue-vocabulary/`。一般請求和單字檔案上傳都會使用 `API_URL`。請填入瀏覽器可連線的公開網址，也可以在專案的 `.env` 設定 `API_URL=http://localhost:4000`。
+
+更換網址時，只需重新建立容器，無須重新執行 `npm run build`。
+
+```sh
+API_URL=http://localhost:5000 docker compose up -d --force-recreate
+curl http://localhost:8088/vue-vocabulary/runtime-config.js
+```
+
+重新整理頁面後，請求會改用 `http://localhost:5000`。若未設定 `API_URL` 或值為空，會沿用建置時的 `VITE_API_BASE_URL`。容器不會修改 `.env` 或 `dist`。
+
+----
 ### 目錄架構
 ```    
 + vue-vocabulary
